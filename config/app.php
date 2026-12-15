@@ -52,6 +52,8 @@ return [
     |
     */
 
+    'demo_login' => (bool) env('DEMO_LOGIN', true),
+
     'url' => env('APP_URL', 'http://localhost'),
 
     /*

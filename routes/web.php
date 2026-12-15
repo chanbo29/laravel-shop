@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoLoginController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,12 @@ Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->name('ca
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/orders/{order:order_number}', [OrderController::class, 'show'])->name('orders.show');
+
+// One-click demo sign in (turn off with DEMO_LOGIN=false)
+Route::post('/demo-login/{role}', DemoLoginController::class)
+    ->whereIn('role', ['admin', 'customer'])
+    ->middleware(['guest', 'throttle:10,1'])
+    ->name('demo.login');
 
 // Authenticated Customer & Admin Routes
 Route::middleware(['auth', 'verified'])->group(function () {
